@@ -1,0 +1,489 @@
+package gui;
+import java.awt.*;
+
+import javax.swing.*;
+
+import java.awt.event.*;
+import java.sql.*;
+
+public class customerdatabaseconnection extends JApplet implements ActionListener{
+	
+	JLabel lblRollno,lblName,lblMname,lblFather,lblAddress,lblPhone,lblr,lbln,lblm,lblf,lbla,lblp;
+	JLabel lblrVal,lblnVal,lblmVal,lblfVal,lblaVal,lblpVal;
+	JTextField txtRno,txtName,txtMname,txtFname,txtAddress,txtPhone;
+	JButton btnInsert,btnUpdate,btnDelete,btnPrev,btnNext,btnClear,btnDisplay;
+	ResultSet rs ;
+	JPanel p;
+	GridBagLayout gbobj;
+	GridBagConstraints gbc;
+	public void init()
+	{
+	
+		gbobj=new GridBagLayout();
+		gbc=new GridBagConstraints();
+		p=new JPanel();
+		getContentPane().add(p);
+		p=(JPanel)getContentPane();
+		p.setLayout(gbobj);
+	lblRollno = new JLabel("Roll No :");
+	lblName = new JLabel("Name :");
+	lblMname = new JLabel("Mother Name :");
+	lblFather = new JLabel("Father Name :");
+	lblAddress = new JLabel("Address :");
+	lblPhone = new JLabel("Phone No :");
+	
+	txtRno = new JTextField(15);
+	txtName = new JTextField(15);//To adjust width
+	txtMname = new JTextField(15);
+	txtFname = new JTextField(15);
+	txtAddress = new JTextField(15);
+	txtPhone = new JTextField(15);
+	
+
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=4;
+	gbobj.setConstraints(lblRollno,gbc);
+	p.add(lblRollno);
+	
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=4;
+	gbobj.setConstraints(txtRno,gbc);
+	p.add(txtRno);
+	
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=8;
+	gbobj.setConstraints(lblName,gbc);
+	p.add(lblName);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=8;
+	gbobj.setConstraints(txtName,gbc);
+p.add(txtName);
+	
+gbc.anchor=GridBagConstraints.NORTHWEST;
+gbc.gridx=1;
+gbc.gridy=12;
+gbobj.setConstraints(lblMname,gbc);
+	p.add(lblMname);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=12;
+	gbobj.setConstraints(txtMname,gbc);
+	p.add(txtMname);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=16;
+	gbobj.setConstraints(lblFather,gbc);
+	p.add(lblFather);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=16;
+	gbobj.setConstraints(txtFname,gbc);
+	p.add(txtFname);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=20;
+	gbobj.setConstraints(lblAddress,gbc);
+	p.add(lblAddress);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=20;
+	gbobj.setConstraints(txtAddress,gbc);
+	p.add(txtAddress);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=24;
+	gbobj.setConstraints(lblPhone,gbc);
+	p.add(lblPhone);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=24;
+	gbobj.setConstraints(txtPhone,gbc);
+	
+	p.add(txtPhone);
+	
+	btnInsert = new JButton("Insert");
+	btnInsert.addActionListener(this);
+	
+	btnUpdate = new JButton("Update");
+	btnUpdate.addActionListener(this);
+	
+	btnDelete = new JButton("Delete");
+	btnDelete.addActionListener(this);
+	
+	btnClear = new JButton("Clear");
+	btnClear.addActionListener(this);
+	btnDisplay = new JButton("showdata");
+	btnDisplay.addActionListener(this);
+	
+	
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=28;
+	gbobj.setConstraints(btnInsert,gbc);
+	p.add(btnInsert);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=28;
+	gbobj.setConstraints(btnUpdate,gbc);
+	
+	p.add(btnUpdate);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=32;
+	gbobj.setConstraints(btnDelete,gbc);
+	p.add(btnDelete);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=32;
+	gbobj.setConstraints(btnClear,gbc);
+	p.add(btnClear);
+	
+		
+	lblr = new JLabel("Roll No :");
+	lbln = new JLabel("Name :");
+	lblm = new JLabel("Mother Name :");
+	lblf = new JLabel("Father Name :");
+	lbla = new JLabel("Address :");
+	lblp = new JLabel("Phone :");
+	
+	lblrVal = new JLabel("");
+	lblnVal = new JLabel("");
+	lblmVal = new JLabel("");
+	lblfVal = new JLabel("");
+	lblaVal = new JLabel("");
+	lblpVal = new JLabel("");
+	
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=36;
+	gbobj.setConstraints(lblr,gbc);
+	p.add(lblr);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=36;
+	gbobj.setConstraints(lblrVal,gbc);
+	p.add(lblrVal);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=40;
+	gbobj.setConstraints(lbln,gbc);
+	p.add(lbln);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=40;
+	gbobj.setConstraints(lblnVal,gbc);
+	p.add(lblnVal);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=44;
+	gbobj.setConstraints(lblm,gbc);
+	p.add(lblm);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=44;
+	gbobj.setConstraints(lblmVal,gbc);
+	p.add(lblmVal);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=48;
+	gbobj.setConstraints(lblf,gbc);
+	p.add(lblf);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=48;
+	gbobj.setConstraints(lblfVal,gbc);
+	p.add(lblfVal);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=52;
+	gbobj.setConstraints(lbla,gbc);
+	p.add(lbla);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=52;
+	gbobj.setConstraints(lblaVal,gbc);
+	p.add(lblaVal);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=56;
+	gbobj.setConstraints(lblp,gbc);
+	p.add(lblp);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=56;
+	gbobj.setConstraints(lblpVal,gbc);
+	p.add(lblpVal);
+	
+	
+	btnPrev = new JButton(" << ");
+	//btnPrev.setActionCommand("Prev");		
+	btnPrev.addActionListener(this);
+	
+	
+	btnNext = new JButton(" >> ");
+	//btnNext.setActionCommand("Next");
+	btnNext.addActionListener(this);
+	
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=60;
+	gbobj.setConstraints(btnPrev,gbc);
+	p.add(btnPrev);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=10;
+	gbc.gridy=60;
+	gbobj.setConstraints(btnNext,gbc);
+	p.add(btnNext);
+	
+	gbc.anchor=GridBagConstraints.NORTHWEST;
+	gbc.gridx=1;
+	gbc.gridy=65;
+	gbobj.setConstraints(btnDisplay,gbc);
+	p.add(btnDisplay);
+			
+	}
+
+	@Override
+	public void actionPerformed(ActionEvent evt) {
+		Object obj=evt.getSource();
+		if(obj==btnInsert)
+			{
+			insertData();
+		}
+		else if(obj==btnUpdate)
+		{
+			updateData();
+		}else if(obj==btnDelete)
+		{
+			deleteData();
+		}else if(obj==btnPrev)
+		{
+			previous();
+		}else if(obj==btnNext)
+		{
+			next();
+		}else if(obj==btnClear)
+		{
+			clearControls();	
+		}
+		else if(obj==btnDisplay)
+		{
+			displayControls();	
+		}
+	}
+	
+	private void insertData()
+	{
+		Connection con;
+		try
+		{
+			Class.forName("com.mysql.jdbc.Driver");
+			 con = DriverManager.getConnection("jdbc:mysql://localhost:3306/java","root","nipstec");
+			String sql = "Insert Into Student35 (Rollno,Name,MName,Father,Address,Phone) " +
+					"Values ('"+txtRno.getText()+"','"+txtName.getText()+"','"+txtMname.getText()
+					+"','"+txtFname.getText()+"','"+txtAddress.getText()+"','"+txtPhone.getText()+"')";
+			Statement statement = con.createStatement();
+			statement.execute(sql);
+			createMessageBox("Inserted Successfully");
+			clearControls();
+		}
+		catch(Exception e)
+		{
+			createMessageBox(e.getMessage());
+		}
+	}
+	private void updateData()
+	{
+		Connection con;
+		try
+		{
+			Class.forName("com.mysql.jdbc.Driver");
+			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/java","root","nipstec");
+			String sql = "Update Student35 Set Name='"+txtName.getText()+"',MName='"+txtMname.getText()+"',Father='"+txtFname.getText()+"'," +
+					"Address='"+txtAddress.getText()+"',Phone='"+
+					txtPhone.getText()+"' Where Rollno='"+txtRno.getText()+"'";
+			Statement statement = con.createStatement();
+			statement.execute(sql);
+			createMessageBox("Updated Successfully");
+			clearControls();
+		}
+		catch(Exception e)
+		{
+			createMessageBox(e.getMessage());
+		}
+	}
+	private void deleteData()
+	{
+		Connection con;
+		try
+		{
+			Class.forName("com.mysql.jdbc.Driver");
+			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/java","root","nipstec");
+			String sql = "delete from Student35 where Rollno = '"+txtRno.getText()+"'";
+			Statement statement = con.createStatement();
+			statement.execute(sql);
+			createMessageBox("Record of "+txtFname.getText()+" Deleted Successfully");
+			clearControls();
+		}
+		catch(Exception e)
+		{
+			createMessageBox(e.getMessage());
+		}
+	}
+	
+	private void displayControls()
+	{
+		Connection con;
+		try
+		{
+			Class.forName("com.mysql.jdbc.Driver");
+			con = DriverManager.getConnection("jdbc:mysql://localhost:3306/java","root","nipstec");
+			 Statement stmt=con.createStatement();  
+			 ResultSet rs=stmt.executeQuery("select * from Student35");  
+			 while(rs.next())  
+			 System.out.println(rs.getString(1)+"  "+rs.getString(2)+"  "+rs.getString(3)+"  "+rs.getString(4)+"  "+rs.getString(5)+"  "+rs.getString(6));  
+			   
+		}
+		catch(Exception e)
+		{
+			createMessageBox(e.getMessage());
+		}
+	}
+	
+	
+	private void previous()
+	{
+		Connection con;
+		try
+		{
+			if(rs == null)
+			{
+				Class.forName("com.mysql.jdbc.Driver");
+				con = DriverManager.getConnection("jdbc:mysql://localhost:3306/java","root","nipstec");
+				String sql = "Select Rollno,Name,MName,Father"
+						+ ",Address,Phone from Student35";
+				Statement statement = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,ResultSet.CONCUR_UPDATABLE);
+				rs = statement.executeQuery(sql);
+			}
+			if(rs.previous())
+			{
+				populateControls();				
+				
+			}
+					
+		}
+		catch(Exception e)
+		{
+			e.printStackTrace();
+		}
+	}
+	private void next()
+	{
+		Connection con;
+		try
+		{
+			if(rs == null)
+			{
+				Class.forName("com.mysql.jdbc.Driver");
+				con = DriverManager.getConnection("jdbc:mysql://localhost:3306/java","root","nipstec");
+				String sql = "Select Rollno,Name,MName,Father,Address,Phone from Student35";
+				Statement statement = con.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE,ResultSet.CONCUR_READ_ONLY);
+				rs = statement.executeQuery(sql);				
+			}
+
+			if(rs.next() && !rs.isAfterLast())
+			{
+				populateControls();
+			}
+					
+		}
+		catch(Exception e)
+		{
+			e.printStackTrace();
+		}
+		
+	}
+	
+	private void createMessageBox(String msg)
+	{
+		JFrame frame = new JFrame("Result");
+		JLabel lbl = new JLabel(msg);
+		frame.add(lbl);
+		frame.setSize(200,200);
+		frame.setVisible(true);
+	}
+	private void clearControls()
+	{
+		String empty = " ";
+		//txtRno.setText(" ");
+		txtRno.setText(empty);
+		txtName.setText(empty);
+		txtMname.setText(empty);
+		txtFname.setText(empty);
+		txtAddress.setText(empty);
+		txtPhone.setText(empty);
+		
+		lblrVal.setText(empty);
+		lblnVal.setText(empty);
+		lblmVal.setText(empty);
+		lblfVal.setText(empty);
+		lblaVal.setText(empty);
+		lblpVal.setText(empty);
+	}
+	private void populateControls()
+	{
+		try{
+			lblrVal.setText(rs.getString("Rollno"));
+			lblnVal.setText(rs.getString("Name"));
+			lblmVal.setText(rs.getString("mName"));
+			lblfVal.setText(rs.getString("father"));
+			lblaVal.setText(rs.getString("Address"));
+			lblpVal.setText(rs.getString("Phone"));
+			
+			txtRno.setText(lblrVal.getText());
+			txtName.setText(lblnVal.getText());
+			txtMname.setText(lblmVal.getText());
+			txtFname.setText(lblfVal.getText());
+			txtAddress.setText(lblaVal.getText());
+			txtPhone.setText(lblpVal.getText());
+		}
+		catch(SQLException e)
+		{
+			e.printStackTrace();
+		}
+	}
+	 
+
+}

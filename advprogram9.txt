@@ -1,0 +1,24 @@
+package gui;
+import javax.swing.*;
+import java.awt.*;
+
+public class UseSplitPane extends JApplet
+{
+public void init()
+{
+Container cp=this.getContentPane();
+ImageIcon img1=new ImageIcon("C:\\java sidharth\\practicaldemo\\src\\gui\\sachin.jpg");
+ImageIcon img2=new ImageIcon("C:\\Users\\Sanjay Singh\\Desktop\\3-4html\\indiagate.jpg");
+ImageIcon img3=new ImageIcon("C:\\Users\\Sanjay Singh\\Desktop\\3-4html\\3.jpg");
+JLabel l1=new JLabel(img1);
+JScrollPane c1=new JScrollPane(l1);
+JLabel l2=new JLabel(img2);
+JScrollPane c2=new JScrollPane(l2);
+JLabel l3=new JLabel(img3);
+JScrollPane c3=new JScrollPane(l3);
+JSplitPane s1=new JSplitPane(JSplitPane.VERTICAL_SPLIT, true,c1,c2);
+JSplitPane s2=new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,s1,c3);
+cp.add(s2);
+}
+
+}
